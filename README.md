@@ -34,8 +34,8 @@ Retrieval quiz on the last session, two homework presentations, short input, liv
 
 ## Project and assessment
 
-- Project topics are announced in session 9 (2026-11-30). Form groups afterwards.
-- Project proposal due **2027-01-04**.
+- Project topics are announced in session 11 (2026-12-14). Form groups afterwards.
+- Project proposal handed out in session 12 (2026-12-21), due in session 13 (**2027-01-11**).
 - Interim presentations with peer feedback in session 15 (2027-01-25).
 - Graded presentation and technical discussion in the exam period (date to be announced).
 
