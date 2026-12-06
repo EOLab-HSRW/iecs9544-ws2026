@@ -10,7 +10,7 @@ A laboratory sends the results of groundwater samples as a **sampling log**: one
 | `geo0823_GW_Sampling_Normalisation.xlsx` | sheet *UNF*: the sampling log. The other sheets (*1NF*, *2NF*, *3NF*, *3NF_Join*, *TimeSeries*, *3NF_Spatial*) are the **solution steps**: open each one only after you have done that step yourself. |
 | `geo0823_GW_Sampling_DB.sql` | the 3NF result as SQL tables with primary keys, foreign keys and checks (used later in SQL) |
 
-Work in a copy (`geo0823_GW_Sampling_Normalisation_mine.xlsx`) or on paper. Notation as in geo0822: `Sample(*sample_id, sample_date, station_id → GroundwaterWell)`, `*` = key, `→` = foreign key.
+Work in a copy (`geo0823_GW_Sampling_Normalisation_mine.xlsx`) or on paper. Notation as in geo0822: `sample(*sample_id, sample_date, station_id → groundwater_well)`, `*` = key, `→` = foreign key; names of relations and attributes in lowercase snake_case, as in a database (`groundwater_well`, `sample_date`).
 
 ## Task
 1. **Read the log** (sheet *UNF*). Which attributes are **not atomic**? Which group of values **repeats**? What is the problem with `<0.05`?

@@ -3,7 +3,7 @@
   opengeo · chapter 08 Geodatabases · unit geo0820 Relational_Model · replaces the music DB (070/071/072_*music_db*.sql)
 
   Data: fictitious but plausible (NRW, EPSG:25832); limit values = TrinkwV drinking-water limits.
-        Identical to sheet 1NF/3NF of geo0823_GW_Sampling_Normalization.xlsx (12 samples, 23 measurements).
+        Identical to sheet 1NF/3NF of geo0823_GW_Sampling_Normalisation.xlsx (12 samples, 23 measurements).
 
   Run it in YOUR OWN schema on the shared PostGIS server (database opengeo, schema s_<user>):
       psql -f geo0823_GW_Sampling_DB.sql                      (connection from PGHOST/PGUSER/... or ~/.pgpass, no password here)
@@ -12,8 +12,8 @@
   Unqualified names land in the first schema of your search_path (check: SHOW search_path;).
   The script is idempotent: it drops and recreates its own six tables and three views.
 
-  Naming: column "date" of the workbook is sample_date here (date is a type name in SQL).
-          IDs are text ('101', 'P1'), never numbers (opengeo convention: identifiers as text).
+  Naming: relations and attributes in lowercase snake_case, as in the workbook and the slides (sample_date, not date:
+          date is a type name in SQL). IDs are text ('101', 'P1'), never numbers (opengeo convention: identifiers as text).
 */
 
 \set ON_ERROR_STOP on
@@ -77,7 +77,7 @@ COMMENT ON TABLE  measurement           IS 'geo0823: associative entity, resolve
 COMMENT ON COLUMN measurement.qualifier IS '''<'' = below detection limit, value is the limit (OpenHygrisC: grenze)';
 
 -- ---------------------------------------------------------------- data
--- generated from sheet 1NF of geo0823_GW_Sampling_Normalization.xlsx
+-- generated from sheet 1NF of geo0823_GW_Sampling_Normalisation.xlsx
 
 INSERT INTO municipality (municipality, county) VALUES
   ('Kamp-Lintfort', 'Wesel'),

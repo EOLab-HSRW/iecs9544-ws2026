@@ -9,18 +9,19 @@ You know the DWD climate stations from the station list. Here is a **station rep
 |---|---|
 | `geo0822_DWD_Annual_Normalisation.xlsx` | sheet *Overview*: the station report, one row per station, year and parameter (18 rows) |
 
-Work in a copy (`geo0822_DWD_Annual_Normalisation_mine.xlsx`): add one sheet per normal form. Pen and paper are fine for the FDs and the schemas.
+Work in a copy (`geo0822_DWD_Annual_Normalisation_mine.xlsx`): add one sheet per normal form, with the relation name in the cell above each table's header row. Pen and paper are fine for the FDs and the schemas.
 
-**Columns:** *Height* in m, *Lat*/*Lon* in degrees (as published by the DWD), position at the end of the year · *Parameter*: DWD code (`JA_TT` annual mean temperature, `JA_RR` annual precipitation, `JA_SD_S` annual sunshine duration) · *Value*: `-999` means missing (DWD convention) · *Instrument*, *Method*: as written by the DWD.
+**Columns:** `height` in m, `lat`/`lon` in degrees (as published by the DWD), position at the end of the year · `parameter`: DWD code (`JA_TT` annual mean temperature, `JA_RR` annual precipitation, `JA_SD_S` annual sunshine duration) · `value`: `-999` means missing (DWD convention) · `instrument`, `method`: as written by the DWD.
 
 ## Notation
-- Relation schema: `Report(Station, Height, …, Method)`; key attributes are underlined (on paper) or marked `*` (in text): `Parameter(*Parameter, Description, Unit)`.
+- Relation schema: `report(station, height, …, method)`; key attributes are underlined (on paper) or marked `*` (in text), foreign keys with `→`: `sample(*sample_id, sample_date, station_id → groundwater_well)`.
+- Names as in a database: **lowercase, words joined by `_` (snake_case), no blanks**, a relation named in the singular after what one row is (`station`, not `Stations` or `Station Data`). These names work unchanged in SQL (geo0825).
 - FD: `X → Y` means *every value of X determines exactly one value of Y* (if I give you an X, you know the Y).
 
 ## Task
 1. **Read the table.** What does one row describe? Which attribute is **not atomic**? What is wrong with storing `-999` as a value – what happens if you compute the mean sunshine duration of all rows? Find at least three values that are stored more than once.
 2. **The FDs** (we develop them together in class). For each one, write down whether it holds and give a reason:
-   `Parameter → Unit`, `Unit → Parameter`, `Station → Height`, `(Station, Year) → Height`, `Instrument → Method`, `(Station, Parameter) → Instrument`, `Year → Value`.
+   `parameter → unit`, `unit → parameter`, `station → height`, `(station, year) → height`, `instrument → method`, `(station, parameter) → instrument`, `year → value`.
    The data can **refute** an FD (two rows with the same X but different Y). Which of your FDs do the 18 rows **not** refute although you doubt them? What would you need to know to decide?
 3. **The key** (we develop it together in class). Which (minimal) set of attributes identifies every row? Write down how you tested it with the data, why it is minimal, and which set is unique in these 18 rows only by chance.
 4. **Anomalies.** Give one concrete example from the table for each (other ones than on the slides):
