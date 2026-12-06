@@ -19,10 +19,10 @@ Work in a copy (`geo0822_DWD_Annual_Normalisation_mine.xlsx`): add one sheet per
 
 ## Task
 1. **Read the table.** What does one row describe? Which attribute is **not atomic**? What is wrong with storing `-999` as a value – what happens if you compute the mean sunshine duration of all rows? Find at least three values that are stored more than once.
-2. **Find the FDs.** For each one, decide whether it holds and give a reason:
+2. **The FDs** (we develop them together in class). For each one, write down whether it holds and give a reason:
    `Parameter → Unit`, `Unit → Parameter`, `Station → Height`, `(Station, Year) → Height`, `Instrument → Method`, `(Station, Parameter) → Instrument`, `Year → Value`.
    The data can **refute** an FD (two rows with the same X but different Y). Which of your FDs do the 18 rows **not** refute although you doubt them? What would you need to know to decide?
-3. **Find a key.** Which (minimal) set of attributes identifies every row? Test your candidate with the data. Is there a set that is unique in these 18 rows only by chance?
+3. **The key** (we develop it together in class). Which (minimal) set of attributes identifies every row? Write down how you tested it with the data, why it is minimal, and which set is unique in these 18 rows only by chance.
 4. **Anomalies.** Give one concrete example from the table for each (other ones than on the slides):
    - **update anomaly** (a change must be made in several rows),
    - **insertion anomaly** (a fact cannot be stored without another one),
@@ -30,7 +30,7 @@ Work in a copy (`geo0822_DWD_Annual_Normalisation_mine.xlsx`): add one sheet per
 5. **1NF.** Make all attributes atomic, decide how to store a missing value, and write the schema with the key from task 3.
 6. **2NF.** Which non-key attributes depend on only **part** of the key? Split the relation so that every non-key attribute depends on the whole key. Write the new schemas with their keys.
 7. **3NF.** Which non-key attribute depends on **another non-key attribute** (transitive dependency)? Split again. How many relations do you get? Mark primary keys and **foreign keys**, and draw the relationships between the relations (1:n, m:n).
-8. **Check.** Rebuild the original report from your 3NF relations (join them on the keys, on paper or with `XLOOKUP`/`INDEX`+`MATCH`). Do you get exactly the 18 rows back?
+8. **Check.** Rebuild the original report from your 3NF relations (join them on the keys: on paper, with `INDEX`+`MATCH` in Excel or LibreOffice – `XLOOKUP` if your version has it – or in SQL with the notebook geo0825). Do you get exactly the 18 rows back?
 9. **Think further.** Geldern-Walbeck moved on 2009-02-18 from 40 m to 37 m. Which height belongs to the annual value of 2009? How would you store the station's position so that a move does not change all old rows? (Hint: *valid from / valid to*.)
 
 ## Hand in
