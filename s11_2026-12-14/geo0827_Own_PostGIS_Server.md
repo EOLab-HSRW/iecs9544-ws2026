@@ -4,7 +4,7 @@
 
 On the course server somebody else did the administration: installing the server, creating your role and your schema, enabling PostGIS, deciding who may connect from where, making backups. You could not even try: `CREATE DATABASE`, `CREATE EXTENSION` and `SET ROLE` were refused (geo0826 §5). On your own server **you are the superuser**. In this activity you
 
-1. run PostgreSQL 17 + PostGIS 3.5 on your laptop – **the same image as the course server**,
+1. run PostgreSQL 16 + PostGIS 3.4 on your laptop – **the same versions as the course server**,
 2. create a role and a database and enable PostGIS,
 3. change who may connect (`pg_hba.conf`) and test it,
 4. copy your schema from the course server into your server (dump and restore),
@@ -25,7 +25,7 @@ Afterwards you have a server for your project and your thesis, independent of th
    In **Git Bash** on Windows, interactive commands (`docker exec -it …`) need `winpty` in front (`winpty docker exec -it …`), or use PowerShell.
 2. Start the server. Choose your own superuser password instead of `CHANGE_ME` (it stays on your laptop). Port 5433 on your laptop, so that it does not clash with a native PostgreSQL on 5432; `127.0.0.1` = reachable only from your laptop:
    ```
-   docker run -d --name mypostgis -e POSTGRES_PASSWORD=CHANGE_ME -p 127.0.0.1:5433:5432 -v mypgdata:/var/lib/postgresql/data postgis/postgis:17-3.5
+   docker run -d --name mypostgis -e POSTGRES_PASSWORD=CHANGE_ME -p 127.0.0.1:5433:5432 -v mypgdata:/var/lib/postgresql/data postgis/postgis:16-3.4
    ```
    - `-d` runs it in the background, `--name` gives the container a name, `-v mypgdata:…` keeps the data in a Docker *volume*: it survives `docker stop` / `docker rm`.
    - The first start downloads about 200 MB.
@@ -87,12 +87,12 @@ PostgreSQL decides with the file `pg_hba.conf` (*host-based authentication*) **w
    docker exec -it mypostgis psql -U postgres -c "SELECT 1;"                                      # socket: still works
    ```
    *pg_hba.conf rejects connection for host …* is the expected message for the rejected ones.
-5. Why does a container not see your laptop as `127.0.0.1`? Docker forwards the port; inside the container the connection comes from the Docker network (e.g. `172.17.0.1`). An address filter like `127.0.0.1/32` would lock you out. On the course server the same problem exists with nginx in front (`ADMIN_GUIDE.md`, section 2): there the address filter lives in nginx.
+5. Why does a container not see your laptop as `127.0.0.1`? Docker forwards the port; inside the container the connection comes from the Docker network (e.g. `172.17.0.1`). An address filter like `127.0.0.1/32` would lock you out. The course server is a Docker container too, so the same applies there: an address filter belongs in front of the container (host firewall), not into `pg_hba.conf`.
 
 **Course server comparison:** `hostssl` instead of `host` (TLS required), `+opengeo_users` (members of a group role) instead of one role, `postgres` only `local` (socket), and no `trust` lines at all.
 
 ## Part D – Your schema from the course server (10 min)
-`pg_dump` writes a schema into one file, `pg_restore` reads it into another database. The client must be at least as new as the server (17): use the one **inside the container**, which is 17.
+`pg_dump` writes a schema into one file, `pg_restore` reads it into another database. The client must be at least as new as the server (16): use the one **inside the container**, which is 16 as well.
 
 1. Dump your schema from the course server (on campus or with VPN; it asks for your **course** password; replace `anna_weber` by your role):
    ```
@@ -137,9 +137,9 @@ PostgreSQL decides with the file `pg_hba.conf` (*host-based authentication*) **w
 ## Fallback: native installation (no Docker)
 | System | Install | `pg_hba.conf` | psql / pg_dump |
 |---|---|---|---|
-| Windows | [EDB installer](https://www.postgresql.org/download/windows/) PostgreSQL 17, then **Stack Builder** ▸ *Spatial Extensions* ▸ PostGIS 3.5 bundle | `C:\Program Files\PostgreSQL\17\data\pg_hba.conf` (edit as administrator) | *SQL Shell (psql)* in the start menu; `C:\Program Files\PostgreSQL\17\bin\` |
-| macOS | [Postgres.app](https://postgresapp.com) (PostgreSQL 17, PostGIS included) | `SHOW hba_file;` | `/Applications/Postgres.app/Contents/Versions/latest/bin/` |
-| Linux (Debian/Ubuntu) | [PGDG apt repository](https://www.postgresql.org/download/linux/), `apt install postgresql-17 postgresql-17-postgis-3` | `/etc/postgresql/17/main/pg_hba.conf` | `sudo -u postgres psql` |
+| Windows | [EDB installer](https://www.postgresql.org/download/windows/) PostgreSQL 16, then **Stack Builder** ▸ *Spatial Extensions* ▸ PostGIS 3.4 bundle | `C:\Program Files\PostgreSQL\16\data\pg_hba.conf` (edit as administrator) | *SQL Shell (psql)* in the start menu; `C:\Program Files\PostgreSQL\16\bin\` |
+| macOS | [Postgres.app](https://postgresapp.com) (choose PostgreSQL 16; PostGIS included) | `SHOW hba_file;` | `/Applications/Postgres.app/Contents/Versions/latest/bin/` |
+| Linux (Debian/Ubuntu) | [PGDG apt repository](https://www.postgresql.org/download/linux/), `apt install postgresql-16 postgresql-16-postgis-3` | `/etc/postgresql/16/main/pg_hba.conf` | `sudo -u postgres psql` |
 
 The native server listens on port **5432** (not 5433) and the superuser works with a password you set in the installer. Parts B–E are the same, without `docker exec mypostgis`: run `psql -U postgres`, `pg_dump …`, `pg_restore …` directly (as administrator / `sudo -u postgres` where needed). Reload after a `pg_hba.conf` change: `SELECT pg_reload_conf();`.
 
@@ -157,7 +157,7 @@ The native server listens on port **5432** (not 5433) and the superuser works wi
 
 ## Sources
 - PostgreSQL documentation: [Client authentication, pg_hba.conf](https://www.postgresql.org/docs/current/auth-pg-hba-conf.html), [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html), [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html), [Database roles](https://www.postgresql.org/docs/current/user-manag.html).
-- Docker Hub: [postgis/postgis](https://hub.docker.com/r/postgis/postgis) image (same as the course server, `infra/postgis`); Docker docs: [Get started](https://docs.docker.com/get-started/).
+- Docker Hub: [postgis/postgis](https://hub.docker.com/r/postgis/postgis) image (PostgreSQL 16 + PostGIS 3.4, the versions of the course server); Docker docs: [Get started](https://docs.docker.com/get-started/).
 - PostGIS: [Installation](https://postgis.net/documentation/getting_started/).
 - Software Carpentry: [The Unix Shell](https://swcarpentry.github.io/shell-novice/) (CC BY 4.0), if the terminal is new to you.
 
