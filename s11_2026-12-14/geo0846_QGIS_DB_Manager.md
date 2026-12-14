@@ -60,6 +60,8 @@ WHERE d.gwb_code <> w.gwb_code;
 
 **Hand-in (with the geo0843 exercises):** the screenshot and the SQL of your view `v_well_derived_mine`.
 
+**Next:** [`geo0847_Edit_Share_PostGIS.md`](geo0847_Edit_Share_PostGIS.md): your own copy of the wells, edited in QGIS and shared with a classmate.
+
 ## If something goes wrong
 | Message | Cause, fix |
 |---|---|
