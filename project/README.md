@@ -5,7 +5,7 @@ Graded examination: **a project with presentation and technical discussion** (mo
 
 This folder (`project/`) is updated during the semester; changes are listed here and announced in Moodle.
 
-**Changes:** 2026-12-14 (3): topic J - fixed study area; background paper from the contact. · 2026-12-14 (2): topic I - data and ground truth of the 10-plant experiment. · 2026-12-14: first version (topics A-J; topics I and J: details follow).
+**Changes:** 2026-12-14 (4): topic I - contact for data questions is Rolf Becker. · 2026-12-14 (3): topic J - fixed study area; background paper from the contact. · 2026-12-14 (2): topic I - data and ground truth of the 10-plant experiment. · 2026-12-14: first version (topics A-J; topics I and J: details follow).
 
 ## Timeline
 
@@ -281,7 +281,7 @@ Optional: Machine learning (scikit-learn, e.g. random forest); Deep learning (CN
 
 **Ideas:** Aims of the principal investigator: (i) separate canopy from exposed soil and background in thermal and multispectral images, (ii) delineate the 10 plants and extract NDVI, NDRE, GNDVI and CWSI, (iii) evaluate how background temperature affects CWSI and how different segmentation approaches influence the thermal measurements.
 
-**Contact:** Tony (principal investigator Irristaud) via Rolf Becker; data questions Moritz
+**Contact:** Rolf Becker (also for data questions); the principal investigator Tony via Rolf Becker
 
 *Note:* Only the 10-plant experiment. Data are confidential: private repository, no publication; the principal investigator decides on use beyond the course and on acknowledgement.
 
